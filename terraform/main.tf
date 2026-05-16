@@ -36,6 +36,20 @@ resource "aws_s3_bucket" "demo_logs" {
   })
 }
 
+# Intentionally risky for demo: this bucket omits public access protections and adds public-read ACLs.
+resource "aws_s3_bucket" "public_assets" {
+  bucket = "${var.project_name}-${var.environment}-public-assets-demo"
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-${var.environment}-public-assets"
+  })
+}
+
+resource "aws_s3_bucket_acl" "public_assets" {
+  bucket = aws_s3_bucket.public_assets.id
+  acl    = "public-read"
+}
+
 resource "aws_s3_bucket_ownership_controls" "demo_logs" {
   bucket = aws_s3_bucket.demo_logs.id
 
@@ -73,15 +87,15 @@ resource "aws_s3_bucket_versioning" "demo_logs" {
 
 resource "aws_security_group" "https_only" {
   name        = "${var.project_name}-${var.environment}-https-only"
-  description = "Demo security group allowing inbound HTTPS only"
+  description = "Intentionally risky demo security group"
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
-    description = "Allow HTTPS from approved CIDR"
-    from_port   = 443
-    to_port     = 443
+    description = "Intentionally risky for demo: open SSH to the internet"
+    from_port   = 22
+    to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.allowed_cidr]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {

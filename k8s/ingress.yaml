@@ -7,10 +7,7 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-body-size: "1m"
 spec:
   ingressClassName: nginx
-  tls:
-    - hosts:
-        - demo.infraguard.local
-      secretName: infraguard-demo-tls
+  # Intentionally risky for demo: this exposes HTTP without TLS.
   rules:
     - host: demo.infraguard.local
       http:
