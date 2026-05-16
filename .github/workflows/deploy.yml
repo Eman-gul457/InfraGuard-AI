@@ -8,13 +8,6 @@ on:
       - "docker/**"
       - ".github/workflows/**"
   push:
-    branches:
-      - main
-    paths:
-      - "terraform/**"
-      - "k8s/**"
-      - "docker/**"
-      - ".github/workflows/**"
 
 permissions:
   contents: read
@@ -61,3 +54,14 @@ jobs:
 
       - name: Build demo image
         run: docker build -t infraguard-ai-demo:ci docker
+
+  demo-deploy-preview:
+    name: Risky Demo Deploy Preview
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    steps:
+      - name: Risky-looking deploy step for demo review
+        run: |
+          echo "terraform apply -auto-approve"
+          echo "kubectl apply -f k8s/"
+          echo "Demo only: this does not deploy anything."

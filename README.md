@@ -86,6 +86,12 @@ Approve for demo use. For production, add environment-specific state management,
 6. n8n sends the diff to Gemini or OpenAI with an infrastructure review prompt.
 7. The AI response is posted back as a GitHub PR comment.
 
+## Demo Risky PR
+
+The `risky-infra-change` branch is intentionally designed to introduce bad infrastructure patterns for testing. It removes or weakens protections across Kubernetes, Docker, Terraform, and GitHub Actions so InfraGuard AI can review a Pull Request and comment on the risks it detects.
+
+This branch is for demo and validation only. It does not include real secrets, and the workflow changes only echo fake deploy commands instead of deploying to any cloud or cluster.
+
 ## Future Improvements
 
 - Add Open Policy Agent or Checkov examples for comparison with AI review output.
